@@ -8,6 +8,8 @@ public class ItemSpawner : MonoBehaviour
     private WaitForSeconds _waitForSeconds;
     private AudioSource _audioSource;
     private Camera mainCamera;
+    private int _score;
+    private readonly float itemLifetime;
 
     private readonly Vector3[] _spawnPositions =
     {
@@ -23,7 +25,9 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField] private AudioClip bombCatchSFX;
 
     [Header("關卡細節調整")]
-    [SerializeField] private float itemLifetime;
+    [SerializeField, Tooltip("最小基於難度掉落間隔")] private float minDifficultyBasedSpawnRate = 1f;
+    [SerializeField, Tooltip("最大基於難度掉落間隔")] private float maxDifficultyBasedSpawnRate = 3f;
+    [SerializeField, Tooltip("炸彈產生比例 (0%-100%)")] private float bombSpawnChance = 50f;
 
     void Awake()
     {
@@ -33,6 +37,8 @@ public class ItemSpawner : MonoBehaviour
 
     void Start()
     {
+        _score = ScoreCounter._score;
+
         StartCoroutine(Spawn());
     }
 
@@ -49,10 +55,12 @@ public class ItemSpawner : MonoBehaviour
         if (other.gameObject.CompareTag("Apple"))
         {
             _audioSource.PlayOneShot(appleCatchSFX);
+            ScoreCounter._score = ++_score;
         }
         else if (other.gameObject.CompareTag("Bomb"))
         {
             _audioSource.PlayOneShot(bombCatchSFX, 0.6f);
+            ScoreCounter._score = --_score;
             StartCoroutine(Shake(0.12f, 0.5f));
         }
 
@@ -79,7 +87,7 @@ public class ItemSpawner : MonoBehaviour
                 Vector3 spawnPosition = availablePositions[positionIndex];
 
                 GameObject item = Instantiate(
-                    i == 0 && prefabSeed == 0 ? applePrefab : bombPrefab,
+                    i == 0 && prefabSeed > bombSpawnChance ? applePrefab : bombPrefab,
                     spawnPosition,
                     Quaternion.identity
                 );
@@ -93,8 +101,8 @@ public class ItemSpawner : MonoBehaviour
 
             yield return _waitForSeconds;
 
-            durationSeed = Random.Range(1f, 3f);
-            prefabSeed = Random.Range(0, 2);
+            durationSeed = Random.Range(minDifficultyBasedSpawnRate, maxDifficultyBasedSpawnRate);
+            prefabSeed = Random.Range(0, 101);
             itemCountSeed = Random.Range(1, 4);
 
             _waitForSeconds = new WaitForSeconds(durationSeed);

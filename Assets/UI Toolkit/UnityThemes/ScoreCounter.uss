@@ -1,0 +1,5 @@
+.textStyle {
+    -unity-text-align: upper-right;
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/LXGWWenKaiTC-Regular.ttf?fileID=12800000&guid=caea345d13301914f9e335c643a2708e&type=3#LXGWWenKaiTC-Regular");
+    -unity-font-style: bold;
+}
