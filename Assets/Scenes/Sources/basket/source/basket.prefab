@@ -410,7 +410,7 @@ GameObject:
   - component: {fileID: 5846675783998114944}
   - component: {fileID: 7782930365171614493}
   - component: {fileID: 1726372745005175980}
-  - component: {fileID: 7344083816109292272}
+  - component: {fileID: 2994898500505705542}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -609,7 +609,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &7344083816109292272
+--- !u!114 &2994898500505705542
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -625,7 +625,9 @@ MonoBehaviour:
   appleCatchSFX: {fileID: 8300000, guid: c8570b7348dc91547a0a2e0e6282652c, type: 3}
   bombPrefab: {fileID: 1042363765415049241, guid: db922616a2400594bab13ba69faaabcf, type: 3}
   bombCatchSFX: {fileID: 8300000, guid: 003b162d5162e7347b85df6c378bc0a7, type: 3}
-  itemLifetime: 5
+  minDifficultyBasedSpawnRate: 1
+  maxDifficultyBasedSpawnRate: 3
+  bombSpawnChance: 50
 --- !u!1 &6998419182299714093
 GameObject:
   m_ObjectHideFlags: 0

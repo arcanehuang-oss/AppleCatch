@@ -1,5 +1,20 @@
-.textStyle {
+.progressStyle {
     -unity-text-align: upper-right;
     -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/LXGWWenKaiTC-Regular.ttf?fileID=12800000&guid=caea345d13301914f9e335c643a2708e&type=3#LXGWWenKaiTC-Regular");
     -unity-font-style: bold;
+    font-size: 50px;
+}
+
+.finishStyle {
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/UnityThemes/LXGWWenKaiTC-Regular.ttf?fileID=12800000&guid=caea345d13301914f9e335c643a2708e&type=3#LXGWWenKaiTC-Regular");
+    font-size: 100px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    justify-content: center;
+    transition-timing-function: ease-in, ease-in;
+    transition-duration: 1s, 1s;
+    transition-property: color, background-color;
+    background-color: rgb(0, 0, 0);
+    color: rgb(228, 228, 228);
+    transition-delay: 0.5s, 0.5s;
 }

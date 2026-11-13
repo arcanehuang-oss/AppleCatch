@@ -5,41 +5,50 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public class ItemSpawner : MonoBehaviour
 {
-    private WaitForSeconds _waitForSeconds;
-    private AudioSource _audioSource;
-    private Camera mainCamera;
-    private int _score;
-    private readonly float itemLifetime;
+    [Header("Inspector 元件指定")]
+        private AudioSource _audioSource;
+        private Camera mainCamera;
 
-    private readonly Vector3[] _spawnPositions =
-    {
-        new(-10, 50, -10), new(-10, 50, 0), new(-10, 50, 10),
-        new(0, 50, -10),   new(0, 50, 0),   new(0, 50, 10),
-        new(10, 50, -10),  new(10, 50, 0),  new(10, 50, 10)
-    };
+    [Header("生成物件與音效功能相關")]
+        private Coroutine _spawnCoroutine;
+        private WaitForSeconds _waitForSeconds;
+        private int _score;
+        private const float itemLifetime = 5f;
+        private const float _timeLimit = ScoreCounter.timeLimit;
+        private readonly Vector3[] _spawnPositions =
+        {
+            new(-10, 50, -10), new(-10, 50, 0), new(-10, 50, 10),
+            new(0, 50, -10),   new(0, 50, 0),   new(0, 50, 10),
+            new(10, 50, -10),  new(10, 50, 0),  new(10, 50, 10)
+        };
 
     [Header("模型與音效")]
-    [SerializeField] private GameObject applePrefab;
-    [SerializeField] private AudioClip appleCatchSFX;
-    [SerializeField] private GameObject bombPrefab;
-    [SerializeField] private AudioClip bombCatchSFX;
+        [SerializeField] private GameObject applePrefab;
+        [SerializeField] private AudioClip appleCatchSFX;
+        [SerializeField] private GameObject bombPrefab;
+        [SerializeField] private AudioClip bombCatchSFX;
 
     [Header("關卡細節調整")]
-    [SerializeField, Tooltip("最小基於難度掉落間隔")] private float minDifficultyBasedSpawnRate = 1f;
-    [SerializeField, Tooltip("最大基於難度掉落間隔")] private float maxDifficultyBasedSpawnRate = 3f;
-    [SerializeField, Tooltip("炸彈產生比例 (0%-100%)")] private float bombSpawnChance = 50f;
+        [Tooltip("最小基於難度掉落間隔")] private const float minDifficultyBasedSpawnDur = 1f;
+        [Tooltip("最大基於難度掉落間隔")] private float maxDifficultyBasedSpawnDur;
+        [Tooltip("基於難度炸彈產生比例 (0%-100%)")] private float bombSpawnChance;
 
     void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
         mainCamera = Camera.main;
+
+        maxDifficultyBasedSpawnDur = 3f;
+        bombSpawnChance = 50f;
     }
 
-    void Start()
+    IEnumerator Start()
     {
-        _score = ScoreCounter._score;
+        _score = 0;
 
-        StartCoroutine(Spawn());
+        _spawnCoroutine = StartCoroutine(Spawn());
+        yield return new WaitForSeconds(_timeLimit - 3);
+        StopCoroutine(_spawnCoroutine);
     }
 
     void OnCollisionEnter(Collision other)
@@ -55,12 +64,12 @@ public class ItemSpawner : MonoBehaviour
         if (other.gameObject.CompareTag("Apple"))
         {
             _audioSource.PlayOneShot(appleCatchSFX);
-            ScoreCounter._score = ++_score;
+            ScoreCounter.score = ++_score;
         }
         else if (other.gameObject.CompareTag("Bomb"))
         {
             _audioSource.PlayOneShot(bombCatchSFX, 0.6f);
-            ScoreCounter._score = --_score;
+            ScoreCounter.score = --_score;
             StartCoroutine(Shake(0.12f, 0.5f));
         }
 
@@ -70,7 +79,7 @@ public class ItemSpawner : MonoBehaviour
     IEnumerator Spawn()
     {
         float durationSeed = 1f;
-        int prefabSeed = 0;
+        int prefabSeed = 100;
         int itemCountSeed = 1;
 
         _waitForSeconds = new WaitForSeconds(durationSeed);
@@ -87,7 +96,7 @@ public class ItemSpawner : MonoBehaviour
                 Vector3 spawnPosition = availablePositions[positionIndex];
 
                 GameObject item = Instantiate(
-                    i == 0 && prefabSeed > bombSpawnChance ? applePrefab : bombPrefab,
+                    i == 0 && prefabSeed >= bombSpawnChance ? applePrefab : bombPrefab,
                     spawnPosition,
                     Quaternion.identity
                 );
@@ -101,9 +110,21 @@ public class ItemSpawner : MonoBehaviour
 
             yield return _waitForSeconds;
 
-            durationSeed = Random.Range(minDifficultyBasedSpawnRate, maxDifficultyBasedSpawnRate);
+            durationSeed = Random.Range(minDifficultyBasedSpawnDur, maxDifficultyBasedSpawnDur);
             prefabSeed = Random.Range(0, 101);
-            itemCountSeed = Random.Range(1, 4);
+
+            // 根據分數調整掉落間隔與炸彈產生比例
+            if (_score == 8)
+            {
+                maxDifficultyBasedSpawnDur = 1.5f;
+                bombSpawnChance = 0f;
+            }
+            else if (_score == 4)
+            {
+                maxDifficultyBasedSpawnDur = 2f;
+                bombSpawnChance = 25f;
+            }
+            else if (_score >= 2) itemCountSeed = Random.Range(1, 4);
 
             _waitForSeconds = new WaitForSeconds(durationSeed);
         }
