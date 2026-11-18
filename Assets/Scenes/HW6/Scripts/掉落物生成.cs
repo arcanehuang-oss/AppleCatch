@@ -29,9 +29,9 @@ public class ItemSpawner : MonoBehaviour
         [SerializeField] private AudioClip bombCatchSFX;
 
     [Header("關卡細節調整")]
-        [Tooltip("最小基於難度掉落間隔")] private const float minDifficultyBasedSpawnDur = 1f;
-        [Tooltip("最大基於難度掉落間隔")] private float maxDifficultyBasedSpawnDur;
-        [Tooltip("基於難度炸彈產生比例 (0%-100%)")] private float bombSpawnChance;
+        private const float minDifficultyBasedSpawnDur = 1f; // 最小基於難度掉落間隔
+        private float maxDifficultyBasedSpawnDur;            // 最大基於難度掉落間隔
+        private float bombSpawnChance;                       // 基於難度炸彈產生比例(0%-100%)
 
     void Awake()
     {

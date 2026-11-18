@@ -286,7 +286,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b379794484a18448aec52ea85600d36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreCounter
-  timeLimit: 40
 --- !u!114 &368995705
 MonoBehaviour:
   m_ObjectHideFlags: 0
