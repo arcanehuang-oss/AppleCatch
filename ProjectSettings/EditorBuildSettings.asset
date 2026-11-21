@@ -8,6 +8,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/HW6/AppleCatch.unity
+    guid: 5313f1df62fe33f47b7d6d16e9ca7d80
+  - enabled: 1
+    path: Assets/Scenes/HW7/NoBearishCandle!.unity
+    guid: 3cab0e92a06ef1d409dc8ebd40101aa5
+  - enabled: 1
+    path: Assets/Scenes/HW8/HW8.unity
+    guid: bedaa37c495b1d74fb2f0ff363d6c7e7
+  - enabled: 1
+    path: Assets/Scenes/HW8/Victory.unity
+    guid: 44aea2b054558b4428c2e576a3d670ba
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: de8442764425a4f459559bbb59dc27d0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

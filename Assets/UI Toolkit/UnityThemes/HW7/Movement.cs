@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(UIDocument))]
 public class Movement : MonoBehaviour
@@ -9,6 +10,7 @@ public class Movement : MonoBehaviour
     private Image leftButtonImage, rightButtonImage;
     private FilledImageElement hollowRing;
     private Label finalScoreLabel;
+    private Button switchScene;
 
     // 私有 UI 邏輯
     private const float _originalScore = 1000000f; // 初始分數
@@ -33,6 +35,7 @@ public class Movement : MonoBehaviour
         leftButtonImage = panel.Q<Image>(name: "leftButton");
         rightButtonImage = panel.Q<Image>(name: "rightButton");
         hollowRing = panel.Q<FilledImageElement>(name: "hollowRing");
+        switchScene = panel.Q<Button>();
         timeLimit = 30f;
         finalScoreLabel = overlay.Q<Label>();
         isLeftButtonPressed = isRightButtonPressed = false;
@@ -69,6 +72,11 @@ public class Movement : MonoBehaviour
 
             isRightButtonPressed = false;
             rightButtonImage.style.scale = new Vector3(1f, 1f, 1f);
+        });
+
+        switchScene.RegisterCallback<ClickEvent>(evt =>
+        {
+            SceneManager.LoadScene("HW8");
         });
     }
 

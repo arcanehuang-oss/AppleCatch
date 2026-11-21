@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(UIDocument))]
 public class ScoreCounter : MonoBehaviour
@@ -7,6 +8,7 @@ public class ScoreCounter : MonoBehaviour
     // UI 元素
     private VisualElement root, panel;
     private Label remainingTimeLabel, scoreLabel;
+    private Button switchScene;
 
     // 分數與時間限制
     [HideInInspector] public static int score;
@@ -22,6 +24,11 @@ public class ScoreCounter : MonoBehaviour
         scoreLabel = panel.Q<Label>("score");
         score = 0;
         scoreLabel.text = $"Score: {score}";
+        switchScene = panel.Q<Button>();
+        switchScene.RegisterCallback<ClickEvent>(evt =>
+        {
+            SceneManager.LoadScene("NoBearishCandle!");
+        });
         _remainingTime = timeLimit;
     }
 

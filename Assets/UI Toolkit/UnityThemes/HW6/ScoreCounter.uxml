@@ -3,5 +3,6 @@
     <ui:VisualElement name="panel" class="progressStyle" style="flex-grow: 1;">
         <ui:Label text="Remaining Time" name="remainingTime" display-tooltip-when-elided="false" double-click-selects-word="false" triple-click-selects-line="false" emoji-fallback-support="false" style="right: 3%;"/>
         <ui:Label text="Score" name="score" display-tooltip-when-elided="false" double-click-selects-word="false" triple-click-selects-line="false" emoji-fallback-support="false" style="right: 3%;"/>
+        <ui:Button text="Next" name="switchScene" double-click-selects-word="false" triple-click-selects-line="false" display-tooltip-when-elided="false" style="width: 300px; position: absolute; left: 3%;"/>
     </ui:VisualElement>
 </ui:UXML>

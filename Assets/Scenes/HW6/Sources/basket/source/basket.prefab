@@ -524,7 +524,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -625,9 +625,6 @@ MonoBehaviour:
   appleCatchSFX: {fileID: 8300000, guid: c8570b7348dc91547a0a2e0e6282652c, type: 3}
   bombPrefab: {fileID: 1042363765415049241, guid: db922616a2400594bab13ba69faaabcf, type: 3}
   bombCatchSFX: {fileID: 8300000, guid: 003b162d5162e7347b85df6c378bc0a7, type: 3}
-  minDifficultyBasedSpawnRate: 1
-  maxDifficultyBasedSpawnRate: 3
-  bombSpawnChance: 50
 --- !u!1 &6998419182299714093
 GameObject:
   m_ObjectHideFlags: 0

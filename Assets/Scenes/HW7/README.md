@@ -19,3 +19,4 @@
 2. 在 2D 遊戲中，應該只在地形輪廓使用 `Edge Collider` ，否則可能導致兩物件之間無法正常發生碰撞（因 `Edge Collider` 不像其他碰撞框一樣是封閉區域，故它們之間的碰撞可能不如預期，現在使用的是 `Polygon Collider`，也可以改用多個簡單碰撞框的組合）。
 3. 使用 UI Toolkit 將 Spirit 圖片指定為按鈕需要使用 `Image` 類別物件並註冊一個 `PointerUpEvent` 和 `PointerDownEvent` 的回調函數，但由於 UI Toolkit 只在游標在該按鈕圖片上被按下或被釋放時才會觸發回調，導致當玩家釋放游標的位置不在該按紐上時角色會持續移動。該問題已透過 `CapturePointer(evt.pointerId)` 方法指定當游標按下該按鈕後，即使移出按鈕範圍也會繼續檢查該游標是否被釋放，隨後再利用 `ReleasePointer(evt.pointerId)` 方法停止繼續檢查該游標。
 4. UI Toolkit 並未內建和 uGUI 相同的 Image Filled 功能，因此使用最新推出的 Gemini-4-Hydrogen 設計了一套使用 Mesh API、跨版本通用的復刻方案，即自訂組件 `FilledImageElement`。
+5. 該遊戲畫面在不同設備上可能會發生意外裁切（比如我的手機）。該錯誤已通過將 Pixel Perfect Camera 的 Crop Frame 設為 Letterbox 的方式解決。

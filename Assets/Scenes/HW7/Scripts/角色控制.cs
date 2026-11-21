@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
         else if (Movement.isRightButtonPressed && transform.position.x < 8f)
         {
             transform.position += speed * Time.deltaTime * Vector3.right;
-            transform.rotation = new(0, 180, 0, 0);
+            transform.rotation = new(0, 1, 0, 0);
         }
     }
 
