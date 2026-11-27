@@ -8,7 +8,6 @@ public class ClawdController : MonoBehaviour
     private static readonly int LandHash = Animator.StringToHash("Land");
     private Rigidbody2D _rigid2D;
     private Animator _ani;
-    private float _smoothHorizontal;
 
     [Header("遊戲細節調整")]
         [SerializeField] private float jumpForce;
@@ -18,7 +17,7 @@ public class ClawdController : MonoBehaviour
     {
         _rigid2D = GetComponent<Rigidbody2D>();
         _ani = GetComponent<Animator>();
-        InputSystem.EnableDevice(Accelerometer.current);
+        InputSystem.EnableDevice(Accelerometer.current); // 加速度計屬於非必要傳感器，因此若要調用必須先將其啟用。
     }
 
     void OnCollisionEnter2D(Collision2D other)
@@ -42,9 +41,6 @@ public class ClawdController : MonoBehaviour
 
         // 左右傾斜
         float horizontal = Accelerometer.current.acceleration.ReadValue().x;
-
-        // 簡易濾波，降低感測器雜訊造成的意外抖動
-        _smoothHorizontal = Mathf.Lerp(_smoothHorizontal, horizontal, Time.deltaTime * 5f);
 
         // 移動角色
         _rigid2D.AddForce(horizontal * moveSpeed * Vector2.right);
