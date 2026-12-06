@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(UIDocument))]
 public class Movement : MonoBehaviour
@@ -95,6 +96,8 @@ public class Movement : MonoBehaviour
         }
         else
         {
+            if (Pointer.current.press.wasPressedThisFrame) SceneManager.LoadScene("HW8");
+
             panel.style.opacity = 0;
             finalScoreLabel.text = "Your final total assets are left with\n¥" + _score + " !";
             overlay.RemoveFromClassList("beginStyle");

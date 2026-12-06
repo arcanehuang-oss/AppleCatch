@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(UIDocument))]
 public class ScoreCounter : MonoBehaviour
@@ -9,11 +10,12 @@ public class ScoreCounter : MonoBehaviour
     private VisualElement root, panel;
     private Label remainingTimeLabel, scoreLabel;
     private Button switchScene;
+    private DropdownField difficultySelector;
 
     // 分數與時間限制
     [HideInInspector] public static int score;
     [HideInInspector] public const float timeLimit = 40f;
-    private float _remainingTime;
+    [HideInInspector] public static float remainingTime;
 
     void Awake()
     {
@@ -29,20 +31,42 @@ public class ScoreCounter : MonoBehaviour
         {
             SceneManager.LoadScene("NoBearishCandle!");
         });
-        _remainingTime = timeLimit;
+        difficultySelector = panel.Q<DropdownField>("difficultySelector");
+        difficultySelector.RegisterCallback<ChangeEvent<string>>(evt =>
+        {
+            switch (evt.newValue)
+            {
+                case "Easy":
+                    ItemSpawner.maxDifficultyBasedSpawnDur = 3f;
+                    break;
+                case "Medium":
+                    ItemSpawner.maxDifficultyBasedSpawnDur = 2f;
+                    break;
+                case "Hard":
+                    ItemSpawner.maxDifficultyBasedSpawnDur = 1.5f;
+                    break;
+            }
+        });
+
+        remainingTime = timeLimit;
     }
 
     void Update()
     {
-        _remainingTime -= Time.deltaTime;
+        remainingTime -= Time.deltaTime;
 
-        if (_remainingTime >= 0)
+        if (remainingTime > 0)
         {
-            remainingTimeLabel.text = $"Time: {_remainingTime:F2}";
+            remainingTimeLabel.text = $"Time: {remainingTime:F2}";
             scoreLabel.text = $"Score: {score}";
         }
         else
         {
+            if (Pointer.current.press.wasPressedThisFrame) SceneManager.LoadScene("NoBearishCandle!");
+
+            switchScene.style.display = DisplayStyle.None;
+            difficultySelector.style.display = DisplayStyle.None;
+
             panel.RemoveFromClassList("progressStyle");
             panel.AddToClassList("finishStyle");
 

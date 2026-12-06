@@ -30,7 +30,7 @@ public class ItemSpawner : MonoBehaviour
 
     [Header("關卡細節調整")]
         private const float minDifficultyBasedSpawnDur = 1f; // 最小基於難度掉落間隔
-        private float maxDifficultyBasedSpawnDur;            // 最大基於難度掉落間隔
+        public static float maxDifficultyBasedSpawnDur;      // 最大基於難度掉落間隔
         private float bombSpawnChance;                       // 基於難度炸彈產生比例(0%-100%)
 
     void Awake()
@@ -113,17 +113,9 @@ public class ItemSpawner : MonoBehaviour
             durationSeed = Random.Range(minDifficultyBasedSpawnDur, maxDifficultyBasedSpawnDur);
             prefabSeed = Random.Range(0, 101);
 
-            // 根據分數調整掉落間隔與炸彈產生比例
-            if (_score == 8)
-            {
-                maxDifficultyBasedSpawnDur = 1.5f;
-                bombSpawnChance = 0f;
-            }
-            else if (_score == 4)
-            {
-                maxDifficultyBasedSpawnDur = 2f;
-                bombSpawnChance = 25f;
-            }
+            // 根據分數調整掉落間隔 (現由 UI 腳本 ScoreCounter 負責) 與炸彈產生比例
+            if (_score == 8) bombSpawnChance = 0f;
+            else if (_score == 4) bombSpawnChance = 25f;
             else if (_score >= 2) itemCountSeed = Random.Range(1, 4);
 
             _waitForSeconds = new WaitForSeconds(durationSeed);
