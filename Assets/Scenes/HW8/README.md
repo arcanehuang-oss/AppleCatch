@@ -10,6 +10,10 @@
 
 1. 將 GIF 匯出為 2D Sprite，再對其進行切割時遇到了經常留下空白格的問題。該問題尚未獲得根本解決，但已通過選取該空白格再按下 Delete 鍵將空白格移除並手動調整的方式暫時獲得解決。
 
+## DEMO 影片連結
+
+[https://youtube.com/shorts/HUEe-oT9c40](https://youtube.com/shorts/HUEe-oT9c40?feature=share)
+
 ## 特別感謝
 
 

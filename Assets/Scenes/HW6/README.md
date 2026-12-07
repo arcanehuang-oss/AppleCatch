@@ -27,3 +27,7 @@
 
 1. 由於物件的實際模型和 `transform` 組件的位置不同，導致一開始模型出現的位置和預期有偏差。我們已通過對模型座標加上一個固定偏移量解決該問題。
 2. 一開始 `StartCoroutine()` 和 `StopCoroutine()` 方法都是直接使用方法名稱作為參數，但不知為何無法順利暫停已啟動的協程，故改用 `Coroutine` 類別物件作為參數。
+
+## DEMO 影片連結：
+
+[https://youtube.com/shorts/S4oLia_87FY](https://youtube.com/shorts/S4oLia_87FY?feature=share)

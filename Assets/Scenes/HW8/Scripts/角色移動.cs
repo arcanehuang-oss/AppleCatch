@@ -37,12 +37,13 @@ public class ClawdController : MonoBehaviour
 
     void Update()
     {
-        if (Accelerometer.current == null) return;
-
         // 左右傾斜
         float horizontal = Accelerometer.current.acceleration.ReadValue().x;
 
         // 移動角色
         _rigid2D.AddForce(horizontal * moveSpeed * Vector2.right);
+
+        // 若角色掉落至畫面下方，則重置角色位置。
+        if (transform.position.y < -3f) transform.position = Vector3.zero;
     }
 }
